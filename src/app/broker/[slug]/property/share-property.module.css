@@ -1,0 +1,667 @@
+.page {
+  min-height: 100vh;
+  background: var(--void-black);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   MINIMAL BROKER MICROSITE HEADER
+   (same treatment as /broker/[slug]/share)
+   ============================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: rgba(10, 14, 13, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.headerInner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #F7F5F0;
+  /* non-clickable — plain span, not a link */
+  cursor: default;
+  user-select: none;
+}
+
+.verifiedBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4CC98A;
+  background: rgba(76, 201, 138, 0.1);
+  border: 1px solid rgba(76, 201, 138, 0.25);
+  border-radius: 100px;
+  padding: 6px 12px;
+}
+
+.verifiedBadge svg { flex-shrink: 0; }
+
+/* ============================================================
+   BODY (reused from property-detail.module.css)
+   ============================================================ */
+.body { flex: 1; padding-bottom: 80px; }
+
+/* Gallery */
+.gallery {
+  height: 420px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 32px;
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 14, 13, 0.9) 0%, rgba(10, 14, 13, 0.2) 50%, transparent 100%);
+}
+
+.galleryContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.galleryBadges { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.tagSell {
+  background: rgba(76, 201, 138, 0.15);
+  color: #4CC98A;
+  border: 1px solid rgba(76, 201, 138, 0.28);
+}
+
+.tagRent {
+  background: rgba(232, 163, 61, 0.12);
+  color: #E8A33D;
+  border: 1px solid rgba(232, 163, 61, 0.28);
+}
+
+.tagNeg {
+  background: rgba(232, 163, 61, 0.08);
+  color: #E8A33D;
+  border: 1px solid rgba(232, 163, 61, 0.2);
+}
+
+.galleryPrice {
+  font-size: 32px;
+  font-weight: 500;
+  color: #F7F5F0;
+  letter-spacing: -0.02em;
+}
+
+/* Content layout */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 48px;
+  padding: 40px 0 0;
+  align-items: flex-start;
+}
+
+/* Left col */
+.mainCol { display: flex; flex-direction: column; gap: 0; }
+
+/* Back-to-profile link (replaces marketplace breadcrumb) */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #9AA3A0;
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: color 0.2s ease;
+  width: fit-content;
+}
+
+.backLink:hover { color: #4CC98A; }
+.backLink svg { flex-shrink: 0; }
+
+/* Title */
+.title {
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 500;
+  color: #F7F5F0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.locationRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13.5px;
+  color: #9AA3A0;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* Quick stats bar */
+.quickStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.quickStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px;
+  background: #12171A;
+}
+
+.quickStatVal {
+  font-size: 22px;
+  font-weight: 500;
+  color: #F7F5F0;
+  letter-spacing: -0.01em;
+}
+
+.quickStatLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7C8D89;
+}
+
+/* Sections */
+.section { padding: 28px 0; }
+
+.sectionTitle {
+  font-size: 17px;
+  font-weight: 500;
+  color: #F7F5F0;
+  margin-bottom: 16px;
+}
+
+.description {
+  font-size: 14.5px;
+  color: #9AA3A0;
+  line-height: 1.75;
+}
+
+/* Detail grid */
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.detailItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 16px;
+}
+
+.detailItem:nth-child(even) { border-right: none; }
+.detailItem:nth-last-child(-n+2) { border-bottom: none; }
+
+.detailLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7C8D89;
+  flex-shrink: 0;
+}
+
+.detailValue {
+  font-size: 13.5px;
+  color: #F7F5F0;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Amenity grid */
+.amenityGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.amenityItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #9AA3A0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 9px 14px;
+}
+
+.amenityItem svg { color: #4CC98A; flex-shrink: 0; }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08) 20%, rgba(255, 255, 255, 0.08) 80%, transparent);
+}
+
+/* Right sidebar */
+.sideCol {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Price card */
+.priceCard {
+  background: #12171A;
+  border: 1px solid rgba(76, 201, 138, 0.2);
+  border-radius: 20px;
+  padding: 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.priceEyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4CC98A;
+}
+
+.priceVal {
+  font-size: 32px;
+  font-weight: 500;
+  color: #F7F5F0;
+  letter-spacing: -0.02em;
+}
+
+.priceNeg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #E8A33D;
+}
+
+.priceStats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #7C8D89;
+  flex-wrap: wrap;
+}
+
+.priceDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   PREMIUM BROKER CONTACT CARD (sidebar)
+   ============================================================ */
+.brokerCard {
+  background: #12171A;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brokerHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brokerAvatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a3a2a, #0e1a15);
+  border: 1px solid rgba(76, 201, 138, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #4CC98A;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brokerAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brokerName {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #F7F5F0;
+  letter-spacing: -0.01em;
+}
+
+.brokerVerifiedRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4CC98A;
+}
+
+.brokerMetaGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.brokerMetaRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.brokerMetaLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7C8D89;
+}
+
+.brokerMetaValue { color: #F7F5F0; font-weight: 500; }
+
+.brokerActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actionRow { display: flex; gap: 10px; }
+
+.btnWhatsapp {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(76, 201, 138, 0.15);
+  color: #4CC98A;
+  border: 1px solid rgba(76, 201, 138, 0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btnWhatsapp:hover { background: rgba(76, 201, 138, 0.24); }
+
+.btnCall {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #F7F5F0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btnCall:hover { background: rgba(255, 255, 255, 0.09); }
+
+.btnEmail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #9AA3A0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.btnEmail:hover { color: #F7F5F0; border-color: rgba(255, 255, 255, 0.2); }
+
+.btnViewProfile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #4CC98A;
+  border: 1px solid rgba(76, 201, 138, 0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btnViewProfile:hover { background: rgba(76, 201, 138, 0.1); }
+
+/* ============================================================
+   MORE PROPERTIES BY THIS BROKER (replaces Related Properties)
+   ============================================================ */
+.moreSection { padding: 8px 0 40px; }
+
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.moreCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  background: #12171A;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.moreCard:hover {
+  border-color: rgba(76, 201, 138, 0.3);
+  transform: translateY(-2px);
+}
+
+.moreCardImg {
+  height: 150px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+}
+
+.moreCardImg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 14, 13, 0.85) 0%, transparent 60%);
+}
+
+.moreCardTag {
+  position: relative;
+  z-index: 1;
+  font-size: 10px;
+}
+
+.moreCardBody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+
+.moreCardTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #F7F5F0;
+  line-height: 1.3;
+}
+
+.moreCardMeta {
+  font-size: 11.5px;
+  color: #7C8D89;
+}
+
+.moreCardPrice {
+  font-size: 15px;
+  font-weight: 500;
+  color: #4CC98A;
+  margin-top: 4px;
+}
+
+.moreEmpty {
+  font-size: 13px;
+  color: #7C8D89;
+  padding: 24px 0;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 24px;
+}
+
+.footerInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #7C8D89;
+}
+
+.footerDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.footerBadge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4CC98A;
+}
+
+.footerBack {
+  font-size: 12.5px;
+  color: #9AA3A0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footerHighlight {
+  color: #4CC98A;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.footerBack:hover { color: #4CC98A; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+  .sideCol { position: static; }
+  .moreGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .gallery { height: 300px; }
+  .galleryContent { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .quickStats { grid-template-columns: repeat(2, 1fr); }
+  .detailGrid { grid-template-columns: 1fr; }
+  .detailItem { border-right: none !important; }
+  .detailItem:last-child { border-bottom: none; }
+  .moreGrid { grid-template-columns: 1fr; }
+  .footerInner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .gallery { height: 240px; padding: 20px; }
+  .galleryPrice { font-size: 22px; }
+  .header { padding: 14px 16px; }
+  .actionRow { flex-direction: column; }
+}

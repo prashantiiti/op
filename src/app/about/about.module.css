@@ -1,0 +1,69 @@
+.page { min-height: 100vh; padding-top: 80px; }
+
+.hero {
+  padding: 100px 0 80px;
+  background: linear-gradient(180deg, rgba(76,201,138,0.06) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.title { color: #F7F5F0; margin-bottom: 24px; }
+
+.desc {
+  font-size: clamp(16px,1.8vw,19px);
+  line-height: 1.7;
+  color: #9AA3A0;
+  max-width: 640px;
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.missionText { display: flex; flex-direction: column; gap: 20px; }
+
+.h2 { color: #F7F5F0; margin-bottom: 8px; }
+
+.bodyText { font-size: 16px; line-height: 1.75; color: #9AA3A0; }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.statBox {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.statVal {
+  font-size: clamp(28px,4vw,44px);
+  font-weight: 500;
+  background: linear-gradient(135deg,#4CC98A,#1F7A6C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.statLbl { font-size: 13px; color: #7C8D89; }
+
+.ctaBanner {
+  background: linear-gradient(180deg, #0B211D 0%, #0A0E0D 100%);
+  padding: 120px 0;
+}
+
+.ctaInner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+
+.ctaTitle { color: #F7F5F0; }
+.ctaDesc { font-size: 17px; color: #9AA3A0; }
+
+.ctaButtons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+@media (max-width:1024px) { .missionGrid { grid-template-columns: 1fr; gap: 48px; } }
+@media (max-width:640px) { .statsGrid { grid-template-columns: 1fr 1fr; } .ctaButtons { flex-direction: column; width: 100%; } }

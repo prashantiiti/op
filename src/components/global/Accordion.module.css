@@ -1,0 +1,65 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.item {
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 4px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--bone-white);
+  transition: color 0.25s var(--ease-soft-out);
+}
+
+.header:hover {
+  color: var(--signature-green);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mist);
+  transition: transform 0.3s var(--ease-glide);
+}
+
+.open .chevron {
+  transform: rotate(-180deg);
+  color: var(--signature-green);
+}
+
+.contentWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-glide);
+}
+
+.open .contentWrap {
+  grid-template-rows: 1fr;
+}
+
+.content {
+  overflow: hidden;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  padding: 0 4px 20px 4px;
+}

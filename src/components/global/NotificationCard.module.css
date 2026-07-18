@@ -1,0 +1,119 @@
+.card {
+  display: flex;
+  gap: 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.25s var(--ease-soft-out);
+}
+
+.card:hover {
+  border-color: var(--border-hairline-strong);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.unread {
+  border-left: 2px solid var(--signature-green);
+  background: rgba(76, 201, 138, 0.02);
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Icon type styles */
+.visit {
+  background: rgba(232, 163, 61, 0.1);
+  color: var(--warning);
+}
+
+.lead {
+  background: rgba(76, 201, 138, 0.1);
+  color: var(--signature-green);
+}
+
+.listing {
+  background: rgba(165, 243, 252, 0.1);
+  color: #a5f3fc;
+}
+
+.system {
+  background: rgba(154, 163, 160, 0.1);
+  color: var(--mist);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--bone-white);
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mist-dark);
+}
+
+.message {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.card:hover .actions {
+  opacity: 1;
+}
+
+.actionBtn {
+  background: transparent;
+  border: none;
+  color: var(--signature-green);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 4px;
+}
+
+.deleteBtn {
+  background: transparent;
+  border: none;
+  color: var(--mist-dark);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.deleteBtn:hover {
+  color: var(--danger);
+}

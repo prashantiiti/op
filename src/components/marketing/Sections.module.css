@@ -1,0 +1,661 @@
+/* ─── Shared Section Styles ─────────────────────────────────────────────── */
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionDark {
+  background: linear-gradient(180deg, #0B211D 0%, #0A0E0D 100%);
+}
+
+.sectionHead {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  display: block;
+}
+
+.sectionTitle {
+  margin-bottom: 20px;
+  color: #F7F5F0;
+}
+
+.sectionDesc {
+  font-size: clamp(15px, 1.6vw, 17px);
+  line-height: 1.65;
+  color: #9AA3A0;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.viewAll {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+
+/* ─── Broker Cards ───────────────────────────────────────────────────────── */
+.brokerScroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.brokerScroll::-webkit-scrollbar { display: none; }
+
+.brokerCard {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  width: 280px;
+  background: #12171A;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+
+.brokerCard:hover {
+  border-color: rgba(76,201,138,0.3);
+  transform: translateY(-4px);
+}
+
+.brokerAvatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CC98A, #1F7A6C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0A0E0D;
+}
+
+.brokerInfo {
+  flex: 1;
+}
+
+.brokerName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #F7F5F0;
+  margin-bottom: 4px;
+}
+
+.brokerCity {
+  font-size: 13px;
+  color: #9AA3A0;
+  margin-bottom: 6px;
+}
+
+.brokerSpecialty {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4CC98A;
+}
+
+.brokerStats {
+  display: flex;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statVal {
+  font-size: 18px;
+  font-weight: 500;
+  color: #F7F5F0;
+}
+
+.statLbl {
+  font-size: 11px;
+  color: #7C8D89;
+}
+
+.brokerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4CC98A;
+  background: rgba(76,201,138,0.1);
+  border: 1px solid rgba(76,201,138,0.2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+/* ─── Property Cards ─────────────────────────────────────────────────────── */
+.propGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.propCard {
+  background: #12171A;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.propCard:hover {
+  border-color: rgba(76,201,138,0.25);
+  transform: translateY(-6px);
+}
+
+.propImagePlaceholder {
+  position: relative;
+  height: 220px;
+  background: #1A2025;
+  overflow: hidden;
+}
+
+.propGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(76,201,138,0.15) 0%, rgba(31,122,108,0.08) 50%, rgba(18,32,30,0.4) 100%);
+  animation: propGradientShift 6s ease-in-out infinite alternate;
+}
+
+@keyframes propGradientShift {
+  from { opacity: 0.7; }
+  to   { opacity: 1; }
+}
+
+.propOverlay {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+}
+
+.propBody {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.propType {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7C8D89;
+}
+
+.propTitle {
+  font-size: 17px;
+  font-weight: 500;
+  color: #F7F5F0;
+  line-height: 1.3;
+}
+
+.propLocation {
+  font-size: 13px;
+  color: #9AA3A0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.propFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.propBroker {
+  font-size: 12px;
+  color: #7C8D89;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.propBrokerAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CC98A, #1F7A6C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: #0A0E0D;
+}
+
+.propBhk {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #4CC98A;
+  background: rgba(76,201,138,0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(76,201,138,0.2);
+}
+
+.propCta {
+  margin-top: 16px;
+}
+
+/* ─── Why AAVAS ─────────────────────────────────────────────────────────── */
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.whyCard {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  padding: 36px 32px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.whyCard:hover {
+  border-color: rgba(76,201,138,0.25);
+  background: rgba(76,201,138,0.04);
+}
+
+.whyIcon {
+  font-size: 28px;
+  color: #4CC98A;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+.whyTitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #F7F5F0;
+  margin-bottom: 12px;
+}
+
+.whyDesc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #9AA3A0;
+}
+
+/* ─── How It Works ──────────────────────────────────────────────────────── */
+.stepsWrap {
+  display: flex;
+  gap: 0;
+  position: relative;
+  justify-content: space-between;
+}
+
+.stepLine {
+  position: absolute;
+  top: 28px;
+  left: 40px;
+  right: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, #4CC98A, #1F7A6C);
+  transform-origin: left;
+  z-index: 0;
+}
+
+.step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.stepNum {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CC98A, #1F7A6C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0A0E0D;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.stepTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: #F7F5F0;
+  margin-bottom: 10px;
+}
+
+.stepDesc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #7C8D89;
+}
+
+/* ─── Become a Broker ───────────────────────────────────────────────────── */
+.brokerSection {
+  background:
+    radial-gradient(ellipse 600px 500px at 20% 50%, rgba(76,201,138,0.07) 0%, rgba(10,14,13,0) 70%),
+    var(--surface-base);
+}
+
+.brokerSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.brokerLeft {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.brokerStatItem {
+  padding: 28px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+}
+
+.brokerStatVal {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  background: linear-gradient(135deg, #4CC98A, #1F7A6C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.brokerStatLbl {
+  font-size: 13px;
+  color: #7C8D89;
+}
+
+.brokerRight {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brokerCopy .sectionTitle {
+  text-align: left;
+}
+
+.brokerCopy .sectionDesc {
+  text-align: left;
+  margin: 0;
+}
+
+/* ─── Testimonials ──────────────────────────────────────────────────────── */
+.testimonialViewport {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.testimonialTrack {
+  display: flex;
+  gap: 24px;
+  will-change: transform;
+}
+
+.testimonialCard {
+  flex-shrink: 0;
+  width: calc(50% - 12px);
+  background: #12171A;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  padding: 40px;
+  transition: border-color 0.4s ease, opacity 0.4s ease;
+  opacity: 0.4;
+}
+
+.activeCard {
+  border-color: rgba(76,201,138,0.25);
+  opacity: 1;
+}
+
+.quoteIcon {
+  font-size: 64px;
+  line-height: 1;
+  color: #4CC98A;
+  opacity: 0.3;
+  font-family: Georgia, serif;
+  margin-bottom: 16px;
+}
+
+.quoteText {
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.6;
+  color: #F7F5F0;
+  margin-bottom: 32px;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.quoteMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.quoteAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CC98A, #1F7A6C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0A0E0D;
+  flex-shrink: 0;
+}
+
+.quoteName {
+  font-size: 15px;
+  font-weight: 500;
+  color: #F7F5F0;
+}
+
+.quoteSub {
+  font-size: 12px;
+  color: #7C8D89;
+  margin-top: 2px;
+}
+
+.testimonialDots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.dot:hover {
+  background: #4CC98A;
+  transform: scale(1.3);
+}
+
+/* ─── FAQ ───────────────────────────────────────────────────────────────── */
+.faqWrap {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.faqItem {
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+
+.faqQ {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #F7F5F0;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 400;
+  text-align: left;
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  line-height: 1.4;
+}
+
+.faqQ:hover { color: #4CC98A; }
+
+.faqChevron {
+  flex-shrink: 0;
+  color: #7C8D89;
+  transition: transform 0.4s ease;
+}
+
+.faqOpen { transform: rotate(180deg); }
+
+.faqBody {
+  overflow: hidden;
+}
+
+.faqA {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #9AA3A0;
+  padding-bottom: 24px;
+}
+
+/* ─── Contact ───────────────────────────────────────────────────────────── */
+.contactWrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contactLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contactLeft .sectionTitle { text-align: left; }
+.contactLeft .sectionDesc { text-align: left; margin: 0; }
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+}
+
+.contactInfoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contactInfoLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7C8D89;
+}
+
+.contactInfoVal {
+  font-size: 14px;
+  color: #F7F5F0;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formRow { display: flex; }
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+  border-radius: 14px;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .brokerSplit { grid-template-columns: 1fr; gap: 48px; }
+  .contactWrap { grid-template-columns: 1fr; gap: 48px; }
+  .stepsWrap { flex-direction: column; gap: 32px; }
+  .stepLine { display: none; }
+}
+
+@media (max-width: 768px) {
+  .propGrid { grid-template-columns: 1fr; }
+  .whyGrid { grid-template-columns: 1fr; }
+  .brokerLeft { grid-template-columns: 1fr 1fr; }
+  .testimonialCard { width: calc(85vw); }
+  .sectionHead { margin-bottom: 40px; }
+}
+
+@media (max-width: 520px) {
+  .brokerLeft { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .testimonialCard { padding: 28px 24px; }
+}

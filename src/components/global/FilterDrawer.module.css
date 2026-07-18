@@ -1,0 +1,122 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1100;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 0.3s var(--ease-soft-out);
+}
+
+.drawer {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  background: rgba(18, 23, 26, 0.98);
+  border-left: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  animation: slideLeft 0.38s var(--ease-glide);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--bone-white);
+  letter-spacing: -0.01em;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: var(--mist);
+  font-size: 14px;
+  padding: 4px;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.closeBtn:hover {
+  color: var(--bone-white);
+  transform: rotate(90deg);
+}
+
+.body {
+  flex: 1;
+  padding: var(--space-6);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.footer {
+  padding: var(--space-6);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: rgba(10, 14, 13, 0.5);
+}
+
+.clearBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline-strong);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clearBtn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(226, 86, 79, 0.05);
+}
+
+.applyBtn {
+  flex: 1;
+  background: var(--gradient-accent);
+  color: var(--void-black);
+  border: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.applyBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

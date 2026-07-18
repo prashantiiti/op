@@ -1,0 +1,226 @@
+.sidebar {
+  width: 260px;
+  background: var(--surface-raised);
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 32px 24px;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.logoText {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--bone-white);
+  letter-spacing: 0.04em;
+}
+
+.roleTag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(76, 201, 138, 0.1);
+  color: var(--signature-green);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.profileSummary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  margin-bottom: 28px;
+  transition: all 0.25s var(--ease-soft-out);
+}
+
+.profileSummary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(76, 201, 138, 0.2);
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--bone-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.membership {
+  font-size: 11px;
+  color: var(--mist-dark);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: all 0.25s var(--ease-soft-out);
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--bone-white);
+}
+
+.linkActive {
+  background: rgba(76, 201, 138, 0.06);
+  color: var(--signature-green);
+}
+
+.linkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.linkLabel {
+  flex: 1;
+}
+
+.badge {
+  background: var(--gradient-accent);
+  color: var(--void-black);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 10px rgba(76, 201, 138, 0.3);
+}
+
+.activePip {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--signature-green);
+  border-radius: 0 2px 2px 0;
+}
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 20px;
+}
+
+.footerLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--mist-dark);
+  transition: color 0.2s;
+}
+
+.footerLink:hover {
+  color: var(--bone-white);
+}
+
+/* Mobile responsive menu button */
+.mobileMenuBtn {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 500;
+  background: var(--charcoal);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--bone-white);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+
+.closeBtn {
+  display: none;
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: var(--mist);
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 767px) {
+  .mobileMenuBtn {
+    display: block;
+  }
+  
+  .mobileMenuBtnHidden {
+    display: none;
+  }
+
+  .closeBtn {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 260px;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .mobileOpen {
+    transform: translateX(0);
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+  }
+}

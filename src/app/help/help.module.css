@@ -1,0 +1,150 @@
+.page {
+  min-height: 100vh;
+  background: var(--void-black);
+  padding-bottom: 80px;
+}
+
+.hero {
+  padding: 120px 0 60px 0;
+  background: linear-gradient(180deg, rgba(76, 201, 138, 0.04) 0%, rgba(10, 14, 13, 0) 100%);
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.heroTitle {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 500;
+  color: var(--bone-white);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.heroDesc {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  padding: 48px 0 0;
+  align-items: flex-start;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--bone-white);
+  letter-spacing: -0.01em;
+}
+
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cardTitle {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--bone-white);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mist-dark);
+}
+
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.legalBox {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.legalTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mist-dark);
+}
+
+.legalLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legalLink {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.legalLink:hover {
+  color: var(--signature-green);
+}

@@ -1,0 +1,41 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px var(--space-6);
+  background: rgba(226, 86, 79, 0.02);
+  border: 1px solid rgba(226, 86, 79, 0.15);
+  border-radius: var(--radius-lg);
+  max-width: 520px;
+  margin: 0 auto;
+  gap: var(--space-3);
+  animation: fadeIn 0.35s var(--ease-soft-out);
+}
+
+.iconWrap {
+  color: var(--danger);
+  margin-bottom: 8px;
+  display: flex;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--bone-white);
+  letter-spacing: -0.01em;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 360px;
+  margin-bottom: 12px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}

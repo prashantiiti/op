@@ -1,0 +1,140 @@
+.gatePage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--void-black);
+  padding: 40px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gateCard {
+  position: relative;
+  max-width: 520px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  padding: 56px 48px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.gateOrb,
+.pendingOrb {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.gateOrb {
+  background: radial-gradient(circle, rgba(76, 201, 138, 0.08) 0%, transparent 70%);
+}
+
+.pendingOrb {
+  background: radial-gradient(circle, rgba(232, 163, 61, 0.08) 0%, transparent 70%);
+}
+
+.iconWrap {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(76, 201, 138, 0.1);
+  border: 1px solid rgba(76, 201, 138, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4CC98A;
+  margin-bottom: 4px;
+}
+
+.eyebrow {
+  position: relative;
+  z-index: 1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7C8D89;
+}
+
+.gateTitle {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 500;
+  color: #F7F5F0;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.gateDesc {
+  position: relative;
+  z-index: 1;
+  font-size: 14.5px;
+  color: #9AA3A0;
+  line-height: 1.65;
+  max-width: 380px;
+}
+
+.ctaRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* Pending status row */
+.statusRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(232, 163, 61, 0.08);
+  border: 1px solid rgba(232, 163, 61, 0.2);
+  border-radius: 999px;
+  padding: 6px 16px;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E8A33D;
+  animation: pulse-yellow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-yellow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.statusLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E8A33D;
+}
+
+@media (max-width: 600px) {
+  .gateCard {
+    padding: 40px 28px;
+  }
+}

@@ -1,0 +1,338 @@
+.sidebar {
+  min-height: 100vh; padding-top: 80px;
+  width: 248px;
+  flex-shrink: 0;
+  background: #0D1614;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 24px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  overflow-y: auto;
+  gap: 6px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  margin-bottom: 24px;
+  text-decoration: none;
+}
+
+.logoText {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #F7F5F0;
+}
+
+.roleTag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4CC98A;
+  background: rgba(76, 201, 138, 0.1);
+  border: 1px solid rgba(76, 201, 138, 0.22);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: auto;
+}
+
+/* Broker mini card */
+.brokerCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.avatarWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatarInitials {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CC98A, #1F7A6C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0A0E0D;
+}
+
+.avatarImg {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.verifiedDot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  background: #4CC98A;
+  border-radius: 50%;
+  border: 2px solid #0D1614;
+}
+
+.brokerInfo {
+  min-width: 0;
+}
+
+.brokerName {
+  font-size: 13px;
+  font-weight: 500;
+  color: #F7F5F0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brokerId {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #4CC98A;
+  margin-top: 2px;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: rgba(247, 245, 240, 0.55);
+  transition: background 0.2s ease, color 0.2s ease;
+  position: relative;
+  text-decoration: none;
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #F7F5F0;
+}
+
+.linkActive {
+  background: rgba(76, 201, 138, 0.1);
+  color: #4CC98A;
+}
+
+.linkActive:hover {
+  background: rgba(76, 201, 138, 0.14);
+  color: #4CC98A;
+}
+
+.linkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.linkActive .linkIcon {
+  opacity: 1;
+}
+
+.activePip {
+  width: 4px;
+  height: 4px;
+  background: #4CC98A;
+  border-radius: 50%;
+  margin-left: auto;
+}
+
+/* Footer */
+.footer {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.footerLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #7C8D89;
+  padding: 9px 14px;
+  border-radius: 10px;
+  transition: color 0.2s ease, background 0.2s ease;
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: #4CC98A;
+  background: rgba(76, 201, 138, 0.06);
+}
+.mobileMenuBtn {
+  display: none;
+}
+
+.closeBtn {
+  display: none;
+}
+
+.overlay {
+  display: none;
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (max-width:1024px){
+
+.sidebar{
+    width:72px;
+    padding:24px 10px;
+}
+
+/* Fully hide logo text, broker tag, broker profile card and footer
+   (collapsed sidebar shows icons only) */
+.logoText,
+.roleTag,
+.brokerCard,
+.footer {
+    display:none;
+}
+
+/* Nav label is a bare text node inside .link, so it's collapsed via
+   font-size:0; .linkIcon restores its own size so the icon still renders */
+.link {
+    font-size:0;
+}
+
+.linkIcon{
+    font-size:17px;
+}
+
+.logo{
+    justify-content:center;
+}
+
+.link{
+    justify-content:center;
+    padding:14px 0;
+}
+
+.activePip{
+    display:none;
+}
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:768px){
+
+.mobileMenuBtn{
+    display:flex;
+    position:fixed;
+    top:18px;
+    left:18px;
+    width:42px;
+    height:42px;
+    border:1px solid gray;
+    border-radius:12px;
+    background: transparent;
+    color:#fff;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    cursor:pointer;
+    z-index:120;
+    transition:opacity .2s ease;
+}
+
+.mobileMenuBtnHidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.overlay{
+    display:block;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(3px);
+    z-index:98;
+}
+
+.sidebar{
+    width:250px;
+    left:-260px;
+    transition:left .3s ease;
+    z-index:120;
+}
+
+.mobileOpen{
+    left:0;
+}
+
+.closeBtn{
+    display:flex;
+    position:absolute;
+    right:14px;
+    top:18px;
+    width:34px;
+    height:34px;
+    border:none;
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.logoText,
+.roleTag,
+.brokerCard,
+.footer{
+    display:flex;
+}
+
+.logo{
+    justify-content:flex-start;
+}
+
+.link{
+    justify-content:flex-start;
+    padding:11px 14px;
+    font-size:13.5px;
+}
+
+}

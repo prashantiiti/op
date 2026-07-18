@@ -1,0 +1,137 @@
+.toastContainer {
+  position: fixed;
+  bottom: var(--space-8);
+  right: var(--space-8);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 360px;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .toastContainer {
+    bottom: var(--space-4);
+    right: var(--space-4);
+    left: var(--space-4);
+    max-width: none;
+    width: auto;
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: rgba(18, 23, 26, 0.95);
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-elevated);
+  backdrop-filter: blur(16px);
+  pointer-events: auto;
+  transform: translateY(0);
+  animation: slideIn 0.3s var(--ease-soft-out);
+  transition: all 0.25s var(--ease-soft-out);
+}
+
+.toastContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.textWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--bone-white);
+  line-height: 1.4;
+}
+
+.message {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: var(--mist-dark);
+  font-size: 10px;
+  padding: 4px;
+  cursor: pointer;
+  margin-left: 12px;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.closeBtn:hover {
+  color: var(--bone-white);
+}
+
+/* Toast types colors */
+.success {
+  border-left: 3px solid var(--signature-green);
+}
+.success .icon {
+  background: rgba(76, 201, 138, 0.15);
+  color: var(--signature-green);
+}
+
+.error {
+  border-left: 3px solid var(--danger);
+}
+.error .icon {
+  background: rgba(226, 86, 79, 0.15);
+  color: var(--danger);
+}
+
+.warning {
+  border-left: 3px solid var(--warning);
+}
+.warning .icon {
+  background: rgba(232, 163, 61, 0.15);
+  color: var(--warning);
+}
+
+.info {
+  border-left: 3px solid var(--signature-teal);
+}
+.info .icon {
+  background: rgba(31, 122, 108, 0.15);
+  color: var(--signature-green);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

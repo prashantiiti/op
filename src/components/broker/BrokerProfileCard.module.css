@@ -1,0 +1,145 @@
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(76, 201, 138, 0.2);
+}
+
+.cardFull {
+  padding: 32px;
+}
+
+/* Top row: avatar + name */
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.avatarWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar,
+.avatarInitials {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(76, 201, 138, 0.25);
+}
+
+.avatar {
+  object-fit: cover;
+}
+
+.avatarInitials {
+  background: linear-gradient(135deg, #4CC98A, #1F7A6C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0A0E0D;
+}
+
+.verifiedRing {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 14px;
+  height: 14px;
+  background: #4CC98A;
+  border-radius: 50%;
+  border: 2.5px solid #12171A;
+}
+
+/* Name block */
+.nameBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(76, 201, 138, 0.1);
+  border: 1px solid rgba(76, 201, 138, 0.22);
+  color: #4CC98A;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 500;
+  color: #F7F5F0;
+  letter-spacing: -0.01em;
+}
+
+.brokerId {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #7C8D89;
+}
+
+/* Contacts */
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #9AA3A0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contactRow:hover {
+  color: #F7F5F0;
+}
+
+.whatsappRow {
+  color: #4CC98A;
+}
+
+.whatsappRow:hover {
+  color: #6DD9A0;
+}
+
+/* About */
+.about {
+  font-size: 13.5px;
+  color: #9AA3A0;
+  line-height: 1.65;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 16px;
+}
+
+/* CTA */
+.profileBtn {
+  width: 100%;
+  justify-content: center;
+}

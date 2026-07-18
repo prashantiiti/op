@@ -1,0 +1,65 @@
+.container {
+  position: fixed;
+  bottom: var(--space-8);
+  left: var(--space-8); /* Left side is extremely sleek and out of the way, or right side? Wait, typical is bottom-right but we can put it bottom-right or left. Let's make it bottom-right! Ah, let's look at the style: bottom: 32px, right: 32px. Let's make it right: 32px. */
+  right: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  z-index: 900;
+  pointer-events: none;
+}
+
+.fab, .scrollBtn {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s var(--ease-soft-out);
+}
+
+.fab {
+  width: 56px;
+  height: 56px;
+  background: var(--gradient-accent);
+  color: var(--void-black);
+  border: none;
+}
+
+.fab:hover {
+  transform: scale(1.08) rotate(5deg);
+  box-shadow: var(--shadow-glow);
+}
+
+.scrollBtn {
+  width: 44px;
+  height: 44px;
+  background: rgba(18, 23, 26, 0.9);
+  color: var(--bone-white);
+  border: 1px solid var(--border-hairline-strong);
+  backdrop-filter: blur(12px);
+  font-size: 11px;
+  animation: popIn 0.25s var(--ease-soft-out);
+}
+
+.scrollBtn:hover {
+  background: var(--charcoal);
+  border-color: var(--signature-green);
+  color: var(--signature-green);
+  transform: translateY(-2px);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

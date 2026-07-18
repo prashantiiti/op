@@ -1,0 +1,97 @@
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  margin-top: 8px;
+  min-width: 200px;
+  z-index: 100;
+  animation: scaleUp 0.22s var(--ease-soft-out);
+  transform-origin: top;
+}
+
+.menuInner {
+  background: rgba(18, 23, 26, 0.95);
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: var(--radius-md);
+  padding: 6px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.left {
+  left: 0;
+  transform-origin: top left;
+}
+
+.right {
+  right: 0;
+  transform-origin: top right;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-soft-out);
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.label {
+  flex: 1;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-hairline);
+  margin: 6px 0;
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.danger:hover {
+  background: rgba(226, 86, 79, 0.1);
+  color: var(--danger);
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

@@ -1,0 +1,96 @@
+.avatarContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--charcoal);
+  border: 1px solid var(--border-hairline-strong);
+  overflow: visible;
+  user-select: none;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--bone-white);
+  transition: transform 0.25s var(--ease-soft-out), border-color 0.25s var(--ease-soft-out);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-pill);
+}
+
+.avatarInitials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(76, 201, 138, 0.15) 0%, rgba(31, 122, 108, 0.1) 100%);
+  color: var(--signature-green);
+  text-transform: uppercase;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  transform: scale(1.04);
+  border-color: var(--signature-green);
+}
+
+/* Sizes */
+.xs {
+  width: 24px;
+  height: 24px;
+  font-size: 9px;
+}
+
+.sm {
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
+}
+
+.md {
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+
+.lg {
+  width: 60px;
+  height: 60px;
+  font-size: 18px;
+}
+
+.xl {
+  width: 90px;
+  height: 90px;
+  font-size: 26px;
+}
+
+/* Status dots */
+.statusDot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 22%;
+  height: 22%;
+  min-width: 6px;
+  min-height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--void-black);
+}
+
+.online {
+  background: var(--signature-green);
+  box-shadow: 0 0 8px var(--signature-green);
+}
+
+.offline {
+  background: var(--mist-dark);
+}

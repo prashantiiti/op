@@ -1,0 +1,453 @@
+.shell { display: flex; min-height: 100vh; background: #0A0E0D; }
+
+.main {
+  flex: 1;
+  margin-left: 248px;
+   transition: margin .3s ease;
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.topBar { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.pageTitle { font-size: 28px; font-weight: 500; color: #F7F5F0; letter-spacing: -0.015em; margin-bottom: 6px; }
+.pageSubtitle { font-size: 14px; color: #9AA3A0; }
+
+/* Filter tabs */
+.filterRow {
+  display: flex;
+  gap: 8px;
+}
+
+.filterTab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9AA3A0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterTab:hover {
+  border-color: rgba(76, 201, 138, 0.25);
+  color: #F7F5F0;
+}
+
+.filterTabActive {
+  background: rgba(76, 201, 138, 0.1);
+  border-color: rgba(76, 201, 138, 0.3);
+  color: #4CC98A;
+}
+
+.filterCount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 1px 7px;
+  color: #7C8D89;
+}
+
+.filterTabActive .filterCount {
+  background: rgba(76, 201, 138, 0.15);
+  color: #4CC98A;
+}
+
+/* Property grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Property card */
+.card {
+  background: #12171A;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(76, 201, 138, 0.25);
+  transform: translateY(-3px);
+}
+
+.cardInactive {
+  opacity: 0.6;
+}
+
+.cardInactive:hover {
+  opacity: 0.8;
+}
+
+/* Card image */
+.cardImage {
+  height: 160px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.cardBadges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tagSell {
+  background: rgba(76, 201, 138, 0.15);
+  color: #4CC98A;
+  border: 1px solid rgba(76, 201, 138, 0.25);
+}
+
+.tagRent {
+  background: rgba(232, 163, 61, 0.12);
+  color: #E8A33D;
+  border: 1px solid rgba(232, 163, 61, 0.25);
+}
+
+.tagInactive {
+  background: rgba(154, 163, 160, 0.1);
+  color: #7C8D89;
+  border: 1px solid rgba(154, 163, 160, 0.2);
+}
+
+.cardViews {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: rgba(247, 245, 240, 0.65);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 4px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  align-self: flex-start;
+}
+
+/* Card body */
+.cardBody {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardType {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7C8D89;
+}
+
+.cardCity {
+  font-size: 11px;
+  color: #7C8D89;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: #F7F5F0;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.cardPrice {
+  font-size: 18px;
+  font-weight: 500;
+  color: #4CC98A;
+  letter-spacing: -0.01em;
+}
+
+.cardDetails {
+  font-size: 12px;
+  color: #7C8D89;
+}
+
+/* Card actions */
+.cardActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: 6px;
+}
+
+/* Active toggle */
+.toggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.toggleBtnOn {
+  border-color: rgba(76, 201, 138, 0.3);
+  background: rgba(76, 201, 138, 0.08);
+}
+
+.toggleBtnThumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #7C8D89;
+  transition: background 0.25s ease;
+}
+
+.toggleBtnOn .toggleBtnThumb {
+  background: #4CC98A;
+}
+
+.toggleBtnLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7C8D89;
+}
+
+.toggleBtnOn .toggleBtnLabel { color: #4CC98A; }
+
+/* Edit / Delete buttons */
+.cardBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.editBtn, .deleteBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.editBtn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #9AA3A0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.editBtn:hover {
+  background: rgba(76, 201, 138, 0.1);
+  color: #4CC98A;
+  border-color: rgba(76, 201, 138, 0.25);
+}
+
+.deleteBtn {
+  background: rgba(226, 86, 79, 0.06);
+  color: #7C8D89;
+  border: 1px solid rgba(226, 86, 79, 0.1);
+}
+
+.deleteBtn:hover {
+  background: rgba(226, 86, 79, 0.12);
+  color: #E2564F;
+  border-color: rgba(226, 86, 79, 0.25);
+}
+
+/* Empty state */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 80px 40px;
+}
+
+.emptyIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7C8D89;
+  margin-bottom: 8px;
+}
+
+.emptyTitle { font-size: 18px; font-weight: 500; color: #F7F5F0; }
+.emptyDesc { font-size: 14px; color: #7C8D89; }
+
+/* Delete modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal {
+  background: #12171A;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 36px 32px;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.modalIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(226, 86, 79, 0.1);
+  border: 1px solid rgba(226, 86, 79, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E2564F;
+  margin-bottom: 4px;
+}
+
+.modalTitle { font-size: 20px; font-weight: 500; color: #F7F5F0; }
+.modalDesc { font-size: 14px; color: #9AA3A0; line-height: 1.6; }
+
+.modalActions { display: flex; gap: 12px; margin-top: 8px; }
+
+.confirmDeleteBtn {
+  background: rgba(226, 86, 79, 0.15);
+  color: #E2564F;
+  border: 1px solid rgba(226, 86, 79, 0.3);
+}
+
+.confirmDeleteBtn:hover {
+  background: rgba(226, 86, 79, 0.25);
+}
+.cardActions {
+  flex-wrap: wrap;
+}
+
+.cardBtns {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+/* Responsive */
+
+@media (max-width: 1024px) {
+
+  .main {
+    margin-left: 72px;
+    padding: 36px 32px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .main {
+    margin-left: 0;
+    padding: 24px 20px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .cardActions {
+    gap: 8px;
+  }
+
+  .cardBtns {
+    gap: 6px;
+  }
+
+  .editBtn,
+  .deleteBtn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0; /* Hide text */
+  }
+
+  .editBtn svg,
+  .deleteBtn svg {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+
+  .toggleBtn {
+    padding: 5px 10px 5px 5px;
+  }
+
+  .toggleBtnLabel {
+    font-size: 8px;
+  }
+
+  .cardImage {
+    height: 120px;   /* was 160px */
+    padding: 10px;
+  }
+
+  .cardBody {
+    padding: 14px 16px;   /* was 18px 20px */
+    gap: 4px;
+  }
+
+  .cardTitle {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .cardPrice {
+    font-size: 16px;
+  }
+
+  .cardDetails {
+    font-size: 11px;
+  }
+
+  .cardActions {
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+
+}

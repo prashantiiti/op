@@ -1,0 +1,204 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--surface-base);
+  position: relative;
+}
+
+.main {
+  margin-left: 248px;
+  transition: margin 0.3s ease;
+
+  flex: 1;
+  padding: 48px;
+  overflow-y: auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 80px 24px 48px 24px;
+    height: auto;
+  }
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--bone-white);
+  letter-spacing: -0.02em;
+}
+
+.pageSubtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.timeToggleGroup {
+  display: flex;
+  background: var(--charcoal);
+  border: 1px solid var(--border-hairline);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+}
+
+.timeBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timeBtnActive {
+  background: var(--charcoal-2);
+  color: var(--bone-white);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.chartTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--bone-white);
+}
+
+.chartSubtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.chartStage {
+  height: 260px;
+  position: relative;
+}
+
+.axisLabels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.axisLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mist-dark);
+}
+
+/* Listings performance table */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--bone-white);
+}
+
+.tableCard {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th, .table td {
+  padding: 18px 24px;
+  font-size: 13.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.table th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mist-dark);
+  border-bottom: 1px solid var(--border-hairline);
+  font-weight: 500;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.propNameCell {
+  color: var(--bone-white);
+  font-weight: 500;
+}
+
+.emptyCell {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 32px !important;
+}
+
+.statusBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.active {
+  background: rgba(76, 201, 138, 0.08);
+  color: var(--signature-green);
+  border: 1px solid rgba(76, 201, 138, 0.15);
+}
+
+.inactive {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--mist);
+  border: 1px solid var(--border-hairline);
+}
+
+
+@media (max-width: 1024px) {
+  .main { margin-left: 72px; padding: 36px 32px; }
+}
+@media (max-width: 768px) {
+  .main { margin-left: 0; padding: 24px 20px; }
+}

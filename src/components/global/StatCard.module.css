@@ -1,0 +1,55 @@
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: transform 0.25s var(--ease-soft-out), border-color 0.25s var(--ease-soft-out);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hairline-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.icon {
+  color: var(--mist);
+  opacity: 0.8;
+  display: flex;
+}
+
+.value {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--bone-white);
+  letter-spacing: -0.02em;
+}
+
+.change {
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--mist-dark);
+}
+
+.highlight {
+  color: var(--signature-green);
+}
